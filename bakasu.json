@@ -1,0 +1,12 @@
+{
+  "device": "Huawei Mate 50",
+  "repository": "https://github.com/Baka-SU/BakaSU.git",
+  "requested_ref": "ksu",
+  "resolved_ref": "main",
+  "commit": "963810b7a14406599ced98b8d64107921b01a951",
+  "base_source_sha256": "ba021f998b3f80f4d3aa993626ba14028a8a150ca91d5b06eda155b2e7c0bb02",
+  "kernel_source_subdirectory": "kernel",
+  "kernel_version": "5.10.136",
+  "resolution_checked_at": "2026-12-16",
+  "resolution_note": "Requested ref ksu is not published; pinned the verified current main commit while preserving requested_ref."
+}

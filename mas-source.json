@@ -1,0 +1,77 @@
+{
+  "device": "Huawei Mate 50 / CET-AL00",
+  "release": "CET-AL00_HarmonyOS 3.0.0",
+  "filename": "CET-AL00_HarmonyOS3.0.0_opensource.tar.gz",
+  "download_url": "https://download-c1.huawei.com/download/downloadCenter?downloadId=2AB19665D6CE908014AB4EDDE0C7DBE7&version=A5A32721B07F79FBE5CD4EFF11B85ACB&siteCode=worldwide",
+  "size": 1401511158,
+  "sha256": "276e4fcbe9ac7fb85641d0c4fc070420405389f8804c2259aff7d56dc7103bcf",
+  "kernel_version": "5.10.81",
+  "target_kernel_version": "5.10.136",
+  "scope": "MAS C translation units. HarmonyOS 4 headers and interfaces provide the compile-time baseline.",
+  "files": [
+    {
+      "path": "Code_Opensource/kernel/common/block/mas_blk_dump.c",
+      "size": 17894,
+      "sha256": "47114b468126148df43891c91327e8d2cbf3427b16fd98ad7b10032495bad2af"
+    },
+    {
+      "path": "Code_Opensource/kernel/common/block/mas_bkops_core.c",
+      "size": 15887,
+      "sha256": "8eb693ecd8b89d739e251f79caea01005248ab45c15a005f53f20015428954d0"
+    },
+    {
+      "path": "Code_Opensource/kernel/common/block/mas_blk_busy_idle_notify.c",
+      "size": 23374,
+      "sha256": "c6afd27d9546a3f6747c6a26ab1fb1846182c7e4bbf36e91e18ff652f1b2698e"
+    },
+    {
+      "path": "Code_Opensource/kernel/common/block/mas_blk_flush.c",
+      "size": 11749,
+      "sha256": "f06e33a518550d6ab980af7f306dae23a039d3b3654c86fba2df7575bdcd4b54"
+    },
+    {
+      "path": "Code_Opensource/kernel/common/block/mas_blk_iosched_ufs_mq.c",
+      "size": 87565,
+      "sha256": "e073dc1d885d66bfeddbff9b1a56cabf06633ed95a5ab6d822d1399ef4bc55e2"
+    },
+    {
+      "path": "Code_Opensource/kernel/common/block/mas_blk_latency.c",
+      "size": 14532,
+      "sha256": "534685e57a0318edebf4e01d9027f3f354828e41086d8fe0368f462e6a53c00d"
+    },
+    {
+      "path": "Code_Opensource/kernel/common/block/mas_blk_core.c",
+      "size": 22053,
+      "sha256": "2ae86dddc9f3730c24222b106b4c23a200fceee10d129a5934ae4290c0c0acf4"
+    },
+    {
+      "path": "Code_Opensource/kernel/common/block/mas_bkops_sysfs.c",
+      "size": 13361,
+      "sha256": "54c8fa1e7cbbdf5bce3c59436a6b5a5557ff826f4080b9014b09e37897408715"
+    },
+    {
+      "path": "Code_Opensource/kernel/common/block/mas_blk_mq_tag.c",
+      "size": 11468,
+      "sha256": "a6331a15ad599340b36363974c9fb0a282d7d79d77e946278942570e1eaf295a"
+    },
+    {
+      "path": "Code_Opensource/kernel/common/drivers/scsi/ufs/mas_ufs.c",
+      "size": 15668,
+      "sha256": "7c08bf6dabe1ea4d6436cda187617d71294f666897296b5158b2c48925477cbd",
+      "preparation": {
+        "size": 15668,
+        "sha256": "5d5d19283e09adcd047ffd327ff7cd6fbe02fd06452b01ec0de33223a85976fc",
+        "replacements": [
+          {
+            "before": "#include \"ufs-vendor-cmd.h\"",
+            "after": "#include \"ufs_vendor_cmd.h\""
+          },
+          {
+            "before": "#include \"ufs-vendor-extern.h\"",
+            "after": "#include \"ufs_vendor_extern.h\""
+          }
+        ]
+      }
+    }
+  ]
+}

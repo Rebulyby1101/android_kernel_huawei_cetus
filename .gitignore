@@ -1,0 +1,13 @@
+out/
+reference/
+*.partial
+*.log
+*.img
+*.zip
+*.tar
+*.tar.gz
+*.xz
+*.gz
+*.ko
+*.pem.key
+cetus-signing.pem

@@ -1,0 +1,42 @@
+{
+  "device": "Huawei Mate 50 / CET-AL00",
+  "stock_kernel_release": "5.10.136-ga9c554378a4c-dirty",
+  "captured_at": "2026-12-11T17:21:05.479Z",
+  "archive": {
+    "source": "/sys/kernel/kheaders.tar.xz",
+    "size": 3630736,
+    "sha256": "8f4b447f0c23cd939cf7d5d0699a17aecd853244f7b6cfcddb42185d68ef90dd"
+  },
+  "header": {
+    "path": "include/linux/perf_event.h",
+    "observed_sha256": "d4392cf5b09070ffbb9c2b9e69362c0cac91b0b3e616bfee402660639032e513",
+    "original_sha256": "e27d5cc3723fcd7751080c6ea69047d557a3d154ba20c8ca71d62978cc8628f5",
+    "prepared_sha256": "f2e362775ed4c0038a36939ecd109cdde7639942f2c28d8dbdaccfdfab4483d6",
+    "before": "\tint\t\t\t\tgroup_caps;\n",
+    "after": "\tint\t\t\t\tgroup_caps;\n\tunsigned int\t\t\tgroup_generation;\n"
+  },
+  "reason": "Restore the perf_event group_generation field present in running stock headers and required by stock MODVERSIONS CRCs.",
+  "probe": {
+    "compared_stock_exports": 138,
+    "matched_stock_exports": 138,
+    "module_layout_crc": "0xc97c2a37"
+  },
+  "shadow_call_stack": {
+    "path": "drivers/scsi/ufs/mas-ufs-bkops.S",
+    "original_sha256": "11f1b00703cb85fbeb7352f71d755cc36036a74e747ea19b3d05ec0fda00366e",
+    "prepared_sha256": "4fe4cffcb382b7cd1df2354d65f3f897fb18473039b1af9deb36da3461bddbb3",
+    "replacements": [
+      {
+        "before": "\tstr\tx30, [x18], #8\n",
+        "after": "#ifdef CONFIG_SHADOW_CALL_STACK\n\tstr\tx30, [x18], #8\n#endif\n",
+        "count": 11
+      },
+      {
+        "before": "\tldr\tx30, [x18, #-8]!\n",
+        "after": "#ifdef CONFIG_SHADOW_CALL_STACK\n\tldr\tx30, [x18, #-8]!\n#endif\n",
+        "count": 11
+      }
+    ],
+    "reason": "Make compiler-generated MAS shadow-stack pushes and pops conditional on the kernel configuration. The observed panic at mas_ufs_manual_bkops_config+0x4 executes str x30, [x18], #8 with CONFIG_SHADOW_CALL_STACK disabled."
+  }
+}

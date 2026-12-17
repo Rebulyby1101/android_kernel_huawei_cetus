@@ -1,0 +1,19 @@
+{
+  "device": "Huawei Mate 50",
+  "model": "CET-AL00",
+  "codename": "cetus",
+  "release": "CET-AL00_HarmonyOS4.0.0",
+  "filename": "CET-AL00_HarmonyOS4.0.0_opensource.tar.gz",
+  "download_url": "https://download-c1.huawei.com/download/downloadCenter?downloadId=45F01E9426DAAE3C0BE371C13C4197EE&version=715E62DF873BD783D247BCAA3E9411BD&siteCode=worldwide",
+  "size": 1427309957,
+  "sha256": "ba021f998b3f80f4d3aa993626ba14028a8a150ca91d5b06eda155b2e7c0bb02",
+  "kernel_subdir": "Code_Opensource/kernel",
+  "kernel_dir": "common",
+  "version": "5.10.136",
+  "clang_dir": "prebuilts-master/clang/host/linux-x86/clang-r416183b/bin",
+  "clang_version": "12.0.5",
+  "stock_kernel_release": "5.10.136-ga9c554378a4c-dirty",
+  "stock_certificate_sha256": "bde85a765b2343bd2eff3843361e7d7514875eaf615427be8bd2340e30efa003",
+  "stock_certificate_image_offset": 40877056,
+  "stock_certificate_size": 1430
+}
