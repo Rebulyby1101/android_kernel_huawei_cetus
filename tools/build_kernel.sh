@@ -165,6 +165,12 @@ PY
             exit 1
         fi
         git -C "$bakasu_root" checkout --detach "$bakasu_commit"
+        bakasu_status=$(git -C "$bakasu_root" status --porcelain)
+        if [ -n "$bakasu_status" ]; then
+            printf 'BakaSU checkout verification failed after selecting commit %s. Inspect %s before building.\n' "$bakasu_commit" "$bakasu_root" >&2
+            printf '%s\n' "$bakasu_status" >&2
+            exit 1
+        fi
     fi
 
     kernel_dir="$overlay_root/common"
