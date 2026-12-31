@@ -11,9 +11,21 @@ Kernel build configuration and tools maintained by Codex for Huawei Mate 50 CET-
 | `plain` | Built successfully, boot image packaged |
 | `bakasu` | Built and packaged, pinned to `963810b7a14406599ced98b8d64107921b01a951` |
 | Factory modules | All 431 modules passed vermagic, MODVERSIONS and symbol CRC checks for both builds |
-| Device boot | Pending for both packaged images |
+| Device boot | Both images booted factory Android 12 on December 20, 2026, with matching image and live configuration hashes |
+| Live modules | 398 modules loaded for each variant |
+| BakaSU runtime | ADB root verified. Manager shows Working / Built-in and displays the superuser list |
+| LineageOS 24 | Full system build and final on-device acceptance with both kernel variants pending |
 
-The companion [device tree](https://github.com/Lazyberry125/android_device_huawei_cetus) targets LineageOS 24 and OrangeFox R12.1. Device and system-image progress is recorded there.
+The companion [device tree](https://github.com/Lazyberry125/android_device_huawei_cetus) targets LineageOS 24 and OrangeFox R12.1 community / Unofficial. Device and system-image progress is recorded there. Repository upload follows completion of the full LineageOS 24 build and on-device acceptance with both kernel variants.
+
+## December 25 policy-export builds
+
+The later full-source builds passed factory Android boot sampling for both variants. See the SHA-256 table below. This support checkout now applies the same two focused fixes under `tools/patches/kernel/` before either variant is built and records their SHA-256 values in `dist/build.json`. They preserve read-only Huawei F2FS quota checks and size normalized SELinux policy exports without changing enforcement. The images were built from the separate full-source tree, not reproduced from this updated helper checkout. LineageOS runtime tests are pending.
+
+| boot.img | SHA-256 |
+| --- | --- |
+| `plain` | `7da6f445fff4296b00513c1a0e6f0f0aeefba7688c376f29021545e22834be20` |
+| `bakasu` | `0d198f338041903a7d565632e21c18f25c530fc71505cbe6baac111dcd9cf773` |
 
 ## Source layout
 

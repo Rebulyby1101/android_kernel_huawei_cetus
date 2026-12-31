@@ -58,9 +58,13 @@ The integration pins [Baka-SU/BakaSU](https://github.com/Baka-SU/BakaSU) commit 
 
 集成固定 [Baka-SU/BakaSU](https://github.com/Baka-SU/BakaSU) 提交 [`963810b7a14406599ced98b8d64107921b01a951`](https://github.com/Baka-SU/BakaSU/tree/963810b7a14406599ced98b8d64107921b01a951)。元数据保留用户要求的名称 `ksu`。2026-12-18 上游 API 对该分支返回 HTTP 404，`main` 指向固定提交。
 
-The [upstream license section](https://github.com/Baka-SU/BakaSU/blob/963810b7a14406599ced98b8d64107921b01a951/docs/README.md#license) declares GPL-2.0-only for `kernel/`, GPL-3.0-or-later for other code, and separate terms for designated artwork. `kernel/include/uapi` is a symlink to `../../uapi`, whose six headers have no individual license declarations. These directory-level declarations are preserved for checking the shared-header scope.
+The [upstream license section](https://github.com/Baka-SU/BakaSU/blob/963810b7a14406599ced98b8d64107921b01a951/docs/README.md#license) declares GPL-2.0-only for `kernel/`, GPL-3.0-or-later for other code, and separate terms for designated artwork. `kernel/include/uapi` is a symlink to `../../uapi`. A primary-source metadata check on December 25, 2026 confirmed that its six shared headers, `app_profile.h`, `feature.h`, `ksu.h`, `selinux.h`, `sulog.h` and `supercall.h`, contain zero individual SPDX, copyright or license declarations. Public source bytes matched the pinned Git objects.
 
-[上游许可段落](https://github.com/Baka-SU/BakaSU/blob/963810b7a14406599ced98b8d64107921b01a951/docs/README.md#license)对 `kernel/` 声明 GPL-2.0-only，对其他代码声明 GPL-3.0-or-later，指定图形另有条款。`kernel/include/uapi` 是指向 `../../uapi` 的符号链接，六个共享头文件没有独立许可声明。此处保留目录级声明，供核对共享头文件的许可范围。
+Ancestor commit [003ef46728484f227c6105121bf28dc2ff4d5bd2](https://github.com/Baka-SU/BakaSU/commit/003ef46728484f227c6105121bf28dc2ff4d5bd2) introduces the symlink and four shared headers. Ancestor [5d17fb2c07a0584bb355f827c0c523e58dc10e5b](https://github.com/Baka-SU/BakaSU/commit/5d17fb2c07a0584bb355f827c0c523e58dc10e5b) adds `ksu.h` and `sulog.h`. At the pinned revision and both introducing ancestors, `uapi/` contains headers only and `docs/README.md` states the same kernel/general-code license split. The specific license scope of the shared target remains an upstream-clarification item.
+
+[上游许可段落](https://github.com/Baka-SU/BakaSU/blob/963810b7a14406599ced98b8d64107921b01a951/docs/README.md#license)对 `kernel/` 声明 GPL-2.0-only，对其他代码声明 GPL-3.0-or-later，指定图形另有条款。`kernel/include/uapi` 是指向 `../../uapi` 的符号链接。2026-12-25 的主源许可元数据核对确认，六个共享头文件 `app_profile.h`、`feature.h`、`ksu.h`、`selinux.h`、`sulog.h`、`supercall.h` 均无逐文件 SPDX、版权或许可声明，公开源文件字节与固定 Git 对象一致。
+
+祖先提交 [003ef46728484f227c6105121bf28dc2ff4d5bd2](https://github.com/Baka-SU/BakaSU/commit/003ef46728484f227c6105121bf28dc2ff4d5bd2) 引入该符号链接及四个共享头文件，祖先提交 [5d17fb2c07a0584bb355f827c0c523e58dc10e5b](https://github.com/Baka-SU/BakaSU/commit/5d17fb2c07a0584bb355f827c0c523e58dc10e5b) 新增 `ksu.h` 与 `sulog.h`。固定提交及上述两个引入祖先的 `uapi/` 均仅含头文件，`docs/README.md` 继续声明相同的内核目录/其余代码许可划分。共享目标的具体许可适用范围继续作为待上游明确事项记录。
 
 ## Stock public certificate / 原厂公开证书
 

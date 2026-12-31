@@ -1,0 +1,51 @@
+Subject: [PATCH] hw_f2fs: keep quota recovery out of check-only fsync scans
+
+f2fs_fill_super() calls f2fs_recover_fsync_data(..., true) for norecovery,
+disable_roll_forward and the hardware-read-only recovery check.  The scan
+must still find fsynced inodes and return 0, 1 or the scan error.
+
+Do not clear SB_RDONLY or enable temporary quota accounting for this
+scan.  Otherwise quota_ino read-only mounts enable quotas, turn them off
+and reach sync_filesystem() with SB_RDONLY cleared, even when no fsync
+data needs replay.  Keep SB_ACTIVE for the existing iput() protection.
+Initialize quota_enabled so all check-only exits skip local quota teardown.
+
+Actual fsync replay retains its quota accounting and cleanup.  Orphan
+recovery continues to use its existing accounting lifetime.
+
+The recovery-eligibility distinction follows f2fs_need_recovery() and
+f2fs_recover_quota_begin() in Android common.  The upstream quota-inode
+lifetime fix is a separate, larger change.
+
+References: https://lkml.indiana.edu/hypermail/linux/kernel/2304.0/00515.html
+References: https://android.googlesource.com/kernel/common/+/refs/heads/android-gs-comet-6.1-android15-qpr1-beta3/fs/f2fs/super.c
+---
+diff --git a/fs/hw_f2fs/recovery.c b/fs/hw_f2fs/recovery.c
+--- a/fs/hw_f2fs/recovery.c
++++ b/fs/hw_f2fs/recovery.c
+@@ -789,10 +789,10 @@
+ 	bool need_writecp = false;
+ 	bool fix_curseg_write_pointer = false;
+ #ifdef CONFIG_QUOTA
+-	int quota_enabled;
++	int quota_enabled = 0;
+ #endif
+ 
+-	if (s_flags & SB_RDONLY) {
++	if (!check_only && (s_flags & SB_RDONLY)) {
+ 		f2fs_info(sbi, "recover fsync data on readonly fs");
+ 		sbi->sb->s_flags &= ~SB_RDONLY;
+ 	}
+@@ -800,8 +800,10 @@
+ #ifdef CONFIG_QUOTA
+ 	/* Needed for iput() to work correctly and not trash data */
+ 	sbi->sb->s_flags |= SB_ACTIVE;
+-	/* Turn on quotas so that they are updated correctly */
+-	quota_enabled = f2fs_enable_quota_files(sbi, s_flags & SB_RDONLY);
++	/* Only actual recovery needs quota accounting. */
++	if (!check_only)
++		quota_enabled = f2fs_enable_quota_files(sbi,
++						   s_flags & SB_RDONLY);
+ #endif
+ 
+ 	INIT_LIST_HEAD(&inode_list);

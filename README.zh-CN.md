@@ -11,9 +11,21 @@
 | `plain` | 编译成功，已封装 boot 镜像 |
 | `bakasu` | 编译与封装完成，固定提交为 `963810b7a14406599ced98b8d64107921b01a951` |
 | 原厂模块 | 两版均通过全部 431 个模块的 vermagic、MODVERSIONS 与符号 CRC 检查 |
-| 实机启动 | 两份封装镜像均待验证 |
+| 实机启动 | 两版于 2026 年 12 月 20 日进入原厂 Android 12，镜像读回与运行配置哈希匹配 |
+| 实际模块加载 | 两版各加载 398 个模块 |
+| BakaSU 运行状态 | ADB root 已验证，管理器显示“工作中 / Built-in”，超级用户列表可读取 |
+| LineageOS 24 | 完整系统构建及搭配两版内核的最终实机验收仍待完成 |
 
-配套[设备树](https://github.com/Lazyberry125/android_device_huawei_cetus)面向 LineageOS 24 与 OrangeFox R12.1，系统镜像及设备适配进度记录在该仓库中。
+配套[设备树](https://github.com/Lazyberry125/android_device_huawei_cetus)面向 LineageOS 24 与 OrangeFox R12.1 community / Unofficial（社区非官方版），系统镜像及设备适配进度记录在该仓库中。仓库上传安排在 LineageOS 24 完整构建及两版内核的实机验收完成之后。
+
+## 12 月 25 日策略导出版
+
+下表两版镜像来自独立的完整源码树，均已通过原厂 Android 启动采样。本支持仓库现为两种构建应用 `tools/patches/kernel/` 下相同的两项修正，保留华为 F2FS 只读 quota 检查语义，并按规范化后的实际长度导出 SELinux 策略，不改变强制访问控制。两份补丁的 SHA-256 会写入 `dist/build.json`。尚未用更新后的支持仓库重新生成镜像，LineageOS 组合启动仍待测试。
+
+| boot.img | SHA-256 |
+| --- | --- |
+| `plain` | `7da6f445fff4296b00513c1a0e6f0f0aeefba7688c376f29021545e22834be20` |
+| `bakasu` | `0d198f338041903a7d565632e21c18f25c530fc71505cbe6baac111dcd9cf773` |
 
 ## 目录结构
 

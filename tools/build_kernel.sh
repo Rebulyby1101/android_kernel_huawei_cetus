@@ -84,6 +84,46 @@ if [ -n "${HUAWEI_MAS_ARCHIVE:-}" ]; then
 fi
 python3 "$repo_dir/tools/prepare_kernel_sources.py" "${mas_args[@]}"
 
+# The staged kernel may live below a different Git checkout. Without a
+# discovery ceiling, git apply can silently skip every patch path there.
+f2fs_patch="$repo_dir/tools/patches/kernel/hw-f2fs-check-only-readonly-quota.patch"
+f2fs_patch_sha256=$(sha256sum "$f2fs_patch" | awk '{print $1}')
+policy_export_patch="$repo_dir/tools/patches/kernel/selinux-policy-export-size.patch"
+policy_export_patch_sha256=$(sha256sum "$policy_export_patch" | awk '{print $1}')
+apply_kernel_fixes() (
+    unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE
+    export GIT_CEILING_DIRECTORIES="$overlay_root"
+    if git -C "$kernel_dir" apply --check "$f2fs_patch" >/dev/null 2>&1; then
+        git -C "$kernel_dir" apply "$f2fs_patch"
+    elif ! git -C "$kernel_dir" apply --check --reverse "$f2fs_patch" >/dev/null 2>&1; then
+        printf 'Huawei F2FS sources do not match the readonly quota patch or its applied state\n' >&2
+        exit 1
+    fi
+    if [ "$(sha256sum "$f2fs_patch" | awk '{print $1}')" != "$f2fs_patch_sha256" ]; then
+        printf 'Huawei F2FS patch changed while preparing the kernel sources\n' >&2
+        exit 1
+    fi
+
+    if git -C "$kernel_dir" apply --check "$policy_export_patch" >/dev/null 2>&1; then
+        git -C "$kernel_dir" apply "$policy_export_patch"
+    elif ! git -C "$kernel_dir" apply --check --reverse "$policy_export_patch" >/dev/null 2>&1; then
+        printf 'Huawei SELinux sources do not match the policy export patch or its applied state\n' >&2
+        exit 1
+    fi
+    for applied in "$f2fs_patch" "$policy_export_patch"; do
+        if ! git -C "$kernel_dir" apply --check --reverse "$applied" >/dev/null 2>&1 ||
+           git -C "$kernel_dir" apply --check "$applied" >/dev/null 2>&1; then
+            printf 'Cannot confirm patched Huawei sources for %s\n' "$applied" >&2
+            exit 1
+        fi
+    done
+    if [ "$(sha256sum "$policy_export_patch" | awk '{print $1}')" != "$policy_export_patch_sha256" ]; then
+        printf 'Huawei SELinux patch changed while preparing the kernel sources\n' >&2
+        exit 1
+    fi
+)
+apply_kernel_fixes
+
 if [ "$variant" = bakasu ]; then
     bakasu_info="$repo_dir/bakasu.json"
     readarray -t bakasu_metadata < <(python3 - "$bakasu_info" <<'PY'
@@ -279,7 +319,8 @@ cp "$build_dir/arch/arm64/boot/Image" "$out_dir/dist/Image"
 gzip -n -c "$out_dir/dist/Image" > "$out_dir/dist/Image.gz"
 cp "$build_dir/Module.symvers" "$build_dir/System.map" "$out_dir/dist/"
 cp "$build_dir/.config" "$out_dir/dist/kernel.config"
-python3 - "$out_dir" "$source_info" "$variant" "${bakasu_commit:-}" "${bakasu_ref:-}" "$build_dir" <<'PY'
+python3 - "$out_dir" "$source_info" "$variant" "${bakasu_commit:-}" "${bakasu_ref:-}" "$build_dir" \
+    "$f2fs_patch_sha256" "$policy_export_patch_sha256" <<'PY'
 from pathlib import Path
 import hashlib
 import json
@@ -288,7 +329,7 @@ output = Path(sys.argv[1])
 source = json.loads(Path(sys.argv[2]).read_text())
 mas_source = json.loads(Path(sys.argv[2]).with_name("mas-source.json").read_text())
 stock_layout = json.loads(Path(sys.argv[2]).with_name("stock-layout.json").read_text())
-variant, bakasu_commit, bakasu_ref, build_dir = sys.argv[3:]
+variant, bakasu_commit, bakasu_ref, build_dir, f2fs_patch_sha256, policy_export_patch_sha256 = sys.argv[3:]
 build = Path(build_dir)
 files = {}
 for name in ('Image', 'Image.gz', 'Module.symvers', 'System.map', 'kernel.config'):
@@ -298,7 +339,16 @@ for name in ('Image', 'Image.gz', 'Module.symvers', 'System.map', 'kernel.config
 report = {'source': source, 'variant': variant, 'artifacts': files,
           'kernel_release': (build / 'include/config/kernel.release').read_text().strip(),
           'mas_source': mas_source, 'stock_layout': stock_layout,
-          'stock_module_abi': 'requires check_module_abi.py and device boot verification'}
+          'stock_module_abi': 'requires check_module_abi.py and device boot verification',
+          'patches': [{
+              'path': 'tools/patches/kernel/hw-f2fs-check-only-readonly-quota.patch',
+              'sha256': f2fs_patch_sha256,
+              'target': 'fs/hw_f2fs/recovery.c',
+          }, {
+              'path': 'tools/patches/kernel/selinux-policy-export-size.patch',
+              'sha256': policy_export_patch_sha256,
+              'targets': ['security/selinux/ss/policydb.h', 'security/selinux/ss/services.c'],
+          }]}
 if variant == 'bakasu':
     bakasu = json.loads((Path(sys.argv[2]).with_name('bakasu.json')).read_text())
     report['bakasu'] = {**bakasu, 'resolved_ref': bakasu_ref, 'commit': bakasu_commit}

@@ -48,3 +48,7 @@ BakaSU 固定修订中的 `kernel/include/uapi` 指向顶层 `uapi/`。共享头
 - [BakaSU kernel GPLv2](https://github.com/Baka-SU/BakaSU/blob/963810b7a14406599ced98b8d64107921b01a951/kernel/LICENSE)
 - [BakaSU general GPLv3](https://github.com/Baka-SU/BakaSU/blob/963810b7a14406599ced98b8d64107921b01a951/LICENSE)
 - [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+
+## Cetus kernel fixes / 内核修正
+
+`tools/patches/kernel/` contains GPL-2.0-only changes to the Huawei Linux 5.10.136 baseline in [source.json](source.json): `fs/hw_f2fs/recovery.c` and `security/selinux/ss/{policydb.h,services.c}`. Preserve Huawei, Linux and SELinux contributor notices. The two host test harnesses follow their Apache-2.0 headers. 两项内核修改按 GPL-2.0-only 提供，保留华为、Linux 与 SELinux 贡献者署名；主机测试脚本遵循各自的 Apache-2.0 文件头。
